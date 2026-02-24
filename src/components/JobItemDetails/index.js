@@ -76,13 +76,14 @@ class JobItemDetails extends Component {
     const response = await fetch(url, options)
     if (response.ok === true) {
       const data = await response.json()
-      console.log(data)
+      // console.log(data)
       const updatedData = this.getFormattedData(data.job_details)
+      // console.log(updatedData)
       const updatedSimilarJobsData = data.similar_jobs.map(eachSimilarJob =>
         this.getFormattedSimilarData(eachSimilarJob),
       )
-      console.log(updatedData)
-      console.log(updatedSimilarJobsData)
+      // console.log(updatedData)
+      // console.log(updatedSimilarJobsData)
       this.setState({
         jobData: updatedData,
         similarJobsData: updatedSimilarJobsData,
@@ -96,26 +97,26 @@ class JobItemDetails extends Component {
   renderFailureView = () => {
     const {match} = this.props
     const {params} = match
+    // eslint-disable-next-line
     const {id} = params
-
     return (
-      <div className='job-item-error-view-container'>
+      <div className="job-item-error-view-container">
         <img
-          src='https://assets.ccbp.in/frontend/react-js/failure-img.png'
-          alt='failure view'
-          className='job-item-failure-img'
+          src="https://assets.ccbp.in/frontend/react-js/failure-img.png"
+          alt="failure view"
+          className="job-item-failure-img"
         />
-        <h1 className='job-item-failure-heading-text'>
+        <h1 className="job-item-failure-heading-text">
           Oops! Something Went Wrong
         </h1>
-        <p className='job-item-failure-description'>
+        <p className="job-item-failure-description">
           We cannot seem to find the page you are looking for
         </p>
 
         <button
-          type='button'
-          id='button'
-          className='job-item-failure-button'
+          type="button"
+          data-testid="button"
+          className="job-item-failure-button"
           onClick={this.getJobData}
         >
           Retry
@@ -125,8 +126,8 @@ class JobItemDetails extends Component {
   }
 
   renderLoadingView = () => (
-    <div className='job-item-loader-container' data-testid='loader'>
-      <Loader type='ThreeDots' color='#ffffff' height='50' width='50' />
+    <div className="job-item-loader-container" data-testid="loader">
+      <Loader type="ThreeDots" color="#ffffff" height="50" width="50" />
     </div>
   )
 
@@ -146,66 +147,66 @@ class JobItemDetails extends Component {
     } = jobData
     const {description, imageUrl} = lifeAtCompany
     return (
-      <div className='job-details-view-container'>
-        <div className='job-item'>
-          <div className='logo-title-location-container'>
-            <div className='logo-title-container'>
+      <div className="job-details-view-container">
+        <div className="job-item">
+          <div className="logo-title-location-container">
+            <div className="logo-title-container">
               <img
                 src={companyLogoUrl}
-                alt='job details company logo'
-                className='company-logo'
+                alt="job details company logo"
+                className="company-logo"
               />
-              <div className='title-rating-container'>
-                <h1 className='title-heading'>{title}</h1>
-                <div className='rating-container'>
-                  <BsStarFill className='rating-icon' />
-                  <p className='rating-heading'>{rating}</p>
+              <div className="title-rating-container">
+                <h1 className="title-heading">{title}</h1>
+                <div className="rating-container">
+                  <BsStarFill className="rating-icon" />
+                  <p className="rating-heading">{rating}</p>
                 </div>
               </div>
             </div>
-            <div className='location-package-container'>
-              <div className='location-employee-container'>
-                <div className='location-container'>
-                  <MdLocationOn className='location-icon' />
-                  <p className='location-heading'>{location}</p>
+            <div className="location-package-container">
+              <div className="location-employee-container">
+                <div className="location-container">
+                  <MdLocationOn className="location-icon" />
+                  <p className="location-heading">{location}</p>
                 </div>
-                <div className='employee-type-container'>
-                  <BsFillBriefcaseFill className='brief-case-icon' />
-                  <p className='employee-type-heading'>{employmentType}</p>
+                <div className="employee-type-container">
+                  <BsFillBriefcaseFill className="brief-case-icon" />
+                  <p className="employee-type-heading">{employmentType}</p>
                 </div>
               </div>
-              <p className='package-heading'>{packagePerAnnum}</p>
+              <p className="package-heading">{packagePerAnnum}</p>
             </div>
           </div>
-          <hr className='line' />
-          <div className='description-visit-container'>
-            <h1 className='description-heading'>Description</h1>
-            <div className='visit-container'>
-              <a href={companyWebsiteUrl} className='visit-heading'>
+          <hr className="line" />
+          <div className="description-visit-container">
+            <h1 className="description-heading">Description</h1>
+            <div className="visit-container">
+              <a href={companyWebsiteUrl} className="visit-heading">
                 Visit
               </a>
-              <BiLinkExternal className='visit-icon' />
+              <BiLinkExternal className="visit-icon" />
             </div>
           </div>
-          <p className='description-text'>{jobDescription}</p>
-          <h1 className='skills-heading'>Skills</h1>
-          <ul className='skills-list-container'>
+          <p className="description-text">{jobDescription}</p>
+          <h1 className="skills-heading">Skills</h1>
+          <ul className="skills-list-container">
             {skills.map(eachSkill => (
               <SkillsCard skillDetails={eachSkill} key={eachSkill.name} />
             ))}
           </ul>
-          <h1 className='life-at-company-heading'>Life at Company</h1>
-          <div className='life-at-company-description-image-container'>
-            <p className='life-at-company-description'>{description}</p>
+          <h1 className="life-at-company-heading">Life at Company</h1>
+          <div className="life-at-company-description-image-container">
+            <p className="life-at-company-description">{description}</p>
             <img
               src={imageUrl}
-              alt='life at company'
-              className='life-at-company-image'
+              alt="life at company"
+              className="life-at-company-image"
             />
           </div>
         </div>
-        <h1 className='similar-jobs-heading'>Similar Jobs</h1>
-        <ul className='similar-jobs-list'>
+        <h1 className="similar-jobs-heading">Similar Jobs</h1>
+        <ul className="similar-jobs-list">
           {similarJobsData.map(eachSimilarJob => (
             <SimilarJobItem
               jobDetails={eachSimilarJob}
@@ -236,7 +237,7 @@ class JobItemDetails extends Component {
     return (
       <>
         <Header />
-        <div className='job-item-details-container'>
+        <div className="job-item-details-container">
           {this.renderJobDetails()}
         </div>
       </>
